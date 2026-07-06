@@ -40,6 +40,8 @@ void handleBassHit();
 
 void setup() {
   Serial.begin(9600);
+  //Use the built in LED
+  pinMode(LED_BUILTIN, OUTPUT);
 
   // Initialize the GPIO pins as a inputs
   pinMode(TOM_1_INT_PIN, INPUT);
@@ -90,6 +92,7 @@ void loop() {
   analogWrite(TOM_3_PIN, map(tom3Activation, 0, brightnessValue, 0, 255));
   analogWrite(SNARE_PIN, map(snareActivation, 0, brightnessValue, 0, 255));
   analogWrite(BASS_PIN, map(bassActivation, 0, brightnessValue, 0, 255));
+  Serial.print("Piezo:");Serial.print(analogRead(TOM_1_INT_PIN));
 
   // Other code here, like handling the potentiometer for brightness control, etc.
   // Read the potentiometer value for brightness control
